@@ -402,13 +402,13 @@ func TestListKmsCustomerKeys_SkipsOnTagListError(t *testing.T) {
 				CreationDate: aws.Time(now),
 			}},
 		},
-		ListResourceTagsErr: map[string]error{key2: errors.New("AccessDeniedException")},
+		ListResourceTagsErr: map[string]error{key1: errors.New("AccessDeniedException")},
 	}
 
 	// A key whose tags cannot be read may carry an exclude tag, so it is not nuked.
 	names, err := listKmsCustomerKeys(context.Background(), mock, config.ResourceType{}, false)
 	require.NoError(t, err)
-	require.Equal(t, []string{key1}, aws.ToStringSlice(names))
+	require.Equal(t, []string{key2}, aws.ToStringSlice(names))
 }
 
 func TestDeleteKmsCustomerKey(t *testing.T) {
